@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { LanguageProvider } from "@/components/language-provider";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 import { resolveSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
@@ -66,7 +69,15 @@ export default function RootLayout({
       className={`${anton.variable} ${plusJakarta.variable} ${cormorant.variable}`}
     >
       <body className="min-h-screen bg-[#0a0a0a] text-[#f4f2ee] antialiased">
-        {children}
+        <LanguageProvider>
+          <div className="flex min-h-screen flex-col">
+            <SiteHeader />
+            <main id="main-content" className="flex-1">
+              {children}
+            </main>
+            <SiteFooter />
+          </div>
+        </LanguageProvider>
       </body>
     </html>
   );
