@@ -6,7 +6,7 @@ Live site: https://weinssy.vercel.app
 
 ## Highlights
 
-- Editorial obsidian-and-crimson poster layout (`#0A0A0A` canvas, WCAG AA verified contrast palette, `Anton` + `Plus Jakarta Sans` + `Cormorant Garamond` typography) with an interactive layered real-product Hero showcase
+- Editorial obsidian-and-crimson poster layout (`#0A0A0A` canvas, WCAG AA verified contrast palette, `Anton` + `Plus Jakarta Sans` + `Cormorant Garamond` typography) featuring an interactive bespoke crisp-edge Pixel Kitsune mascot and favicon
 - Instant bilingual toggle (`EN | ID`) persisted across sessions and synced with `<html lang>`
 - Three featured projects on `/` (`Hongo Study`, `Warteg Pak Sanam Systems`, `Bio Smart`) plus a filterable `/projects` archive and 10 statically generated `/projects/[slug]` case studies
 - Real captured previews from live deployments alongside code-faithful previews for native Android and creator tooling repos

@@ -52,6 +52,8 @@ export function SelectedProjects() {
                       alt={project.imageAlt[locale]}
                       width={1440}
                       height={900}
+                      priority={idx === 0}
+                      fetchPriority={idx === 0 ? "high" : undefined}
                       sizes={
                         idx === 0
                           ? "(max-width: 767px) 100vw, (max-width: 1023px) 100vw, 430px"

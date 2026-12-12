@@ -60,12 +60,18 @@ export const UI_COPY = {
       en: "Start a Conversation",
       id: "Mulai Diskusi",
     },
-    showcaseAria: {
-      en: "Featured shipped projects preview",
-      id: "Pratinjau karya unggulan yang sudah dirilis",
+    kitsuneToggleLabel: {
+      en: "Toggle Pixel Kitsune mascot expression",
+      id: "Ubah ekspresi maskot Pixel Kitsune",
     },
-    showcaseLiveTag: { en: "LIVE WEB", id: "WEB LIVE" },
-    showcaseAndroidTag: { en: "ANDROID", id: "ANDROID" },
+    kitsuneCalmStatus: {
+      en: "WEINSSY · GRINDING",
+      id: "WEINSSY · GRINDING",
+    },
+    kitsuneHappyStatus: {
+      en: "KON! READY TO BUILD",
+      id: "KON! SIAP MEMBANGUN",
+    },
   },
   selectedProjects: {
     heading: { en: "SELECTED PROJECTS", id: "PROYEK PILIHAN" },
@@ -238,6 +244,10 @@ export const UI_COPY = {
     notFoundDescription: {
       en: "The route or project slug you opened does not exist in this portfolio.",
       id: "Alamat halaman atau proyek yang Anda buka tidak tersedia di portofolio ini.",
+    },
+    notFoundKitsuneAlt: {
+      en: "Curious Pixel Kitsune mascot with a red question mark beside the 404 message",
+      id: "Maskot Pixel Kitsune penasaran dengan tanda tanya merah di samping pesan 404",
     },
     returnHome: { en: "Return Home", id: "Kembali ke Beranda" },
   },

@@ -8,6 +8,7 @@ import {
   ScopeIcon,
 } from "@/components/icons";
 import { useLanguage } from "@/components/language-provider";
+import { PixelKitsuneEmblem } from "@/components/pixel-kitsune";
 import { Reveal } from "@/components/reveal";
 import { PROFILE, type ProcessStep } from "@/data/profile";
 import { UI_COPY } from "@/lib/i18n";
@@ -145,9 +146,12 @@ export function EditorialBand() {
                 <blockquote className="mt-2 text-lg font-medium leading-relaxed text-[#f4f2ee] sm:text-xl">
                   {PROFILE.statement.quote[locale]}
                 </blockquote>
-                <p className="font-editorial-italic mt-6 text-3xl text-[#f4f2ee]">
-                  {PROFILE.statement.signature}
-                </p>
+                <div className="mt-6 flex items-center gap-3">
+                  <PixelKitsuneEmblem className="h-7 w-7 shrink-0" />
+                  <p className="font-editorial-italic text-3xl text-[#f4f2ee]">
+                    {PROFILE.statement.signature}
+                  </p>
+                </div>
               </div>
 
               <div className="border-t border-[#f4f2ee]/25 pt-5">
