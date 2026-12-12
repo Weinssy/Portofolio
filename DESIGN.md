@@ -13,8 +13,8 @@ Reading this as: Editorial developer & product-builder portfolio for tech recrui
 ## Visual Identity & Personality
 
 - **Character:** High-contrast editorial print poster translated into a fast, interactive web showcase. Confident, structured, direct, and grounded in real shipped products.
-- **Core Motif:** Massive condensed display typography layered behind studio portraiture, paired with sharp 1px architectural hairlines, red numeric indices (`01`, `02`, `03`), and high-contrast monochrome surfaces interrupted by crimson strictly at focal moments.
-- **Dark Default Reason (R-21):** Explicitly requested via the user's dark editorial reference poster; dark obsidian establishes print-poster depth for studio portrait compositing and keeps colorful live app screenshots visually anchored without border glare.
+- **Core Motif:** Massive condensed display typography layered behind real framed product previews, paired with sharp 1px architectural hairlines, red numeric indices (`01`, `02`, `03`), and high-contrast monochrome surfaces interrupted by crimson strictly at focal moments.
+- **Dark Default Reason (R-21):** Explicitly requested via the user's dark editorial reference poster; dark obsidian establishes print-poster depth and keeps colorful live app screenshots visually anchored without border glare.
 
 ## Color Palette (WCAG AA Verified via `contrast-check.py`)
 
@@ -45,7 +45,7 @@ Limited to neutral obsidian surfaces plus 1 crimson accent family (R-29):
 
 Each section on `/` uses a visibly distinct editorial composition:
 1. **Top Utility Bar:** Minimal asymmetric rail (left role + home link, center/right minimal page links `Projects` / `Contact`, crisp `EN | ID` language switch, availability status without decorative pulsing dots).
-2. **Hero Stage:** Full-width giant crimson `PORTFOLIO` display layer behind the studio-composited portrait of Rifa Zam Zami; asymmetric flanking columns on desktop (left: script greeting, stacked name, role subtitle, concise bio, Jakarta location; right: short engineering positioning note + 3 hairline-divided verified KPI stats). Reflows cleanly on tablet and mobile into stacked focal hierarchy.
+2. **Hero Stage:** Full-width giant crimson `PORTFOLIO` display layer behind a 3-layer interactive real-product showcase (`01 Hongo Study`, `02 Warteg Pak Sanam`, `04 Fast Track` Android), flanked cleanly by asymmetric desktop columns (left: script greeting, stacked name, role subtitle, concise bio, CTAs, Jakarta location; right: short engineering positioning note + 3 hairline-divided verified KPI stats). Reflows cleanly on tablet and mobile into stacked focal hierarchy with a 2-column companion card row.
 3. **Selected Projects (`01` to `03`):** Asymmetric/editorial 3-column showcase with crisp 16:10 real product screenshots, sharp corners (`2px` radius for print-poster discipline), bold crimson numeric indices, title + domain subtitle, and direct link to `/projects/[slug]`, plus top-right `View All Projects` link to `/projects`.
 4. **Tri-Column Editorial Band (separated by 1px architectural hairlines):**
    - Column 1: `Education & Skills` (ITB Ahmad Dahlan Jakarta S1 Information Systems 2024 - Present, IMSISFO organization, grouped real skill tags without pill bloat).
@@ -56,9 +56,10 @@ Each section on `/` uses a visibly distinct editorial composition:
 ## Purpose Decisions (R-31 One-Line Reasons)
 
 - **Why obsidian + crimson:** Directly fulfills the user's editorial reference poster while maintaining verified WCAG AA contrast across every text tier.
-- **Why subtle gradient on `PORTFOLIO` wordmark and crimson quote card (R-01):** Vertical dark fade on `PORTFOLIO` lets the portrait separate forward in depth; dark corner vignette on the quote card creates print-paper richness while boosting text contrast above 9.9:1.
+- **Why subtle gradient on `PORTFOLIO` wordmark and crimson quote card (R-01):** Vertical dark fade on `PORTFOLIO` lets the layered product showcase separate forward in depth; dark corner vignette on the quote card creates print-paper richness while boosting text contrast above 9.9:1.
 - **Why sharp 2px/4px radius instead of pills (R-11):** Matches high-fashion/editorial print geometry and visually separates cards, skill tags (`2px`), circular process nodes (`9999px` only for numbered step markers and contact icon rings), and primary actions (`4px`).
-- **Why zero glassmorphism & minimal glow (R-10, R-13):** Solid matte obsidian surfaces keep print-poster sharpness; at most one subtle radial crimson light falloff behind the hero portrait to ground the studio lighting.
+- **Why selective elevation shadow on Hero showcase stack (R-12):** Applied strictly to the two foreground Hero showcase frames (`01 Hongo Study` and `04 Fast Track`) to separate stacked planes visually while keeping all page sections below flat and matte.
+- **Why zero glassmorphism & minimal glow (R-10, R-13):** Solid matte obsidian surfaces keep print-poster sharpness; at most one subtle radial crimson falloff behind the hero showcase centerpiece to ground depth.
 - **Why custom bespoke 1.5px geometric SVG icons instead of generic Lucide icons (R-04):** Gives the 5 process steps and contact links a unified angular editorial line quality that belongs to this portfolio instead of a default template kit.
 - **Why selective arrows (R-08):** Right arrow appears only on navigation links (`View All Projects`, project detail cards, external live demo links) where it signals movement to another page, never stamped blindly on every button.
 - **Why MOTION 2 choreography (R-19):** Crisp staggered entrance on hero elements and subtle scroll reveal on section bands direct reading order down the poster; zero endless loops or floating animations; fully disabled under `prefers-reduced-motion: reduce`.
@@ -66,9 +67,8 @@ Each section on `/` uses a visibly distinct editorial composition:
 ## Approved Visual Assets (R-23)
 
 All assets explicitly confirmed by the user during `/grill-me`:
-1. **Hero Portrait (`public/images/hero-portrait.png`):** Derived from `C:\Users\MyBook Hype AMD\OneDrive\Pictures\Kampus\Profil Picture.jpg`, removing the left arm/tissue cleanly, converting backdrop to studio black `#0A0A0A`, adjusting attire to dark tailored studio look while keeping Rifa Zam Zami's exact real face/hair 100% authentic. User reviews result visually.
-2. **Project Previews (`public/images/projects/*.png`):** Real live screenshots captured via headless browser from all 7 deployed web apps (`hongo-study-v2`, `project-rpl-warteg-catering`, `Bio-Smart`, `MonoRoutine-Web-App`, `jaga-igd.ai.studio`, `fokus-kuliah`, `split-bill-kelompok`), plus code-accurate rendered preview shots for local/native projects (`Warteg Pak Sanam POS`, `Fast Track`, `DueSoon`, `Short Video Agent Kit`).
-3. **Footer Laptop Visual (`public/images/footer-laptop.png`):** Dark matte desk and laptop visual composited/generated to blend into `#0A0A0A` showing the portfolio's own dark editorial interface.
+1. **Project Previews (`public/images/projects/*.png`):** Real live screenshots captured via headless browser from all 7 deployed web apps (`hongo-study-v2`, `project-rpl-warteg-catering`, `Bio-Smart`, `MonoRoutine-Web-App`, `jaga-igd.ai.studio`, `fokus-kuliah`, `split-bill-kelompok`), plus code-accurate rendered preview shots for local/native projects (`Fast Track`, `DueSoon`, `Short Video Agent Kit`). Three of these (`hongo-study`, `warteg-pak-sanam`, `fast-track`) also compose the interactive Hero product stack.
+2. **Footer Laptop Visual (`public/images/footer-laptop.png`):** Dark matte desk and laptop visual blended seamlessly into `#0A0A0A` showing the portfolio's dark editorial aesthetic.
 
 ## Copywriting Guardrails
 

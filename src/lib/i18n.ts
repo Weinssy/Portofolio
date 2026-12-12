@@ -60,10 +60,12 @@ export const UI_COPY = {
       en: "Start a Conversation",
       id: "Mulai Diskusi",
     },
-    portraitAlt: {
-      en: "Studio portrait of Rifa Zam Zami in a dark blazer against an obsidian background",
-      id: "Potret studio Rifa Zam Zami mengenakan blazer gelap dengan latar hitam pekat",
+    showcaseAria: {
+      en: "Featured shipped projects preview",
+      id: "Pratinjau karya unggulan yang sudah dirilis",
     },
+    showcaseLiveTag: { en: "LIVE WEB", id: "WEB LIVE" },
+    showcaseAndroidTag: { en: "ANDROID", id: "ANDROID" },
   },
   selectedProjects: {
     heading: { en: "SELECTED PROJECTS", id: "PROYEK PILIHAN" },
