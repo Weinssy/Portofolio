@@ -37,9 +37,8 @@ export function EditorialBand() {
       className="border-b border-[#262626] bg-[#0a0a0a]"
     >
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 divide-y divide-[#262626] md:grid-cols-2 md:divide-x md:divide-y-0 lg:grid-cols-12">
-          {/* Column 1: Education & Skills */}
-          <div className="py-12 md:pr-8 lg:col-span-4 lg:py-16 lg:pr-8">
+        <div className="grid grid-cols-1 divide-y divide-[#262626] md:grid-cols-2 md:divide-y-0 lg:grid-cols-12">
+          <div className="py-12 md:border-r md:border-[#262626] md:pr-8 lg:col-span-4 lg:py-16 lg:pr-8">
             <Reveal>
               <h2
                 id="education-skills-heading"
@@ -92,8 +91,7 @@ export function EditorialBand() {
             </Reveal>
           </div>
 
-          {/* Column 2: 5-Step Engineering Work Process */}
-          <div className="py-12 md:pl-8 lg:col-span-5 lg:px-9 lg:py-16">
+          <div className="py-12 md:pl-8 lg:col-span-5 lg:border-r lg:border-[#262626] lg:px-9 lg:py-16">
             <Reveal delayMs={60}>
               <h2 className="font-display text-3xl uppercase tracking-[0.03em] text-[#f4f2ee]">
                 {UI_COPY.editorialBand.processHeading[locale]}
@@ -107,13 +105,13 @@ export function EditorialBand() {
                     </span>
 
                     <div className="relative flex shrink-0 flex-col items-center">
-                      <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[#525252] bg-[#121212] text-[#f4f2ee]">
+                      <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[#6b6863] bg-[#121212] text-[#f4f2ee]">
                         <ProcessIcon kind={step.icon} />
                       </span>
                       {idx < PROFILE.workProcess.length - 1 && (
                         <span
                           aria-hidden="true"
-                          className="mt-1 h-7 w-px bg-[#525252]"
+                          className="mt-1 h-7 w-px bg-[#6b6863]"
                         />
                       )}
                     </div>
@@ -132,9 +130,11 @@ export function EditorialBand() {
             </Reveal>
           </div>
 
-          {/* Column 3: Crimson Editorial Statement Panel */}
           <div className="crimson-statement-panel flex flex-col justify-between p-8 md:col-span-2 md:border-t md:border-[#262626] lg:col-span-3 lg:border-t-0 lg:p-9">
-            <Reveal delayMs={120} className="flex h-full flex-col justify-between gap-10">
+            <Reveal
+              delayMs={120}
+              className="flex h-full flex-col justify-between gap-10"
+            >
               <div>
                 <span
                   aria-hidden="true"

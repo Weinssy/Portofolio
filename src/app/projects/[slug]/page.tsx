@@ -4,6 +4,8 @@ import { ProjectCaseStudy } from "@/components/project-case-study";
 import { PROJECTS } from "@/data/projects";
 import { getAdjacentProjects, getProjectBySlug } from "@/lib/project-filter";
 
+export const dynamicParams = false;
+
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
 }
@@ -34,8 +36,8 @@ export async function generateMetadata({
       images: [
         {
           url: project.image,
-          width: 1280,
-          height: 800,
+          width: 1440,
+          height: 900,
           alt: project.imageAlt.en,
         },
       ],

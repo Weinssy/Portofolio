@@ -40,9 +40,10 @@ describe("antislop content guardrails", () => {
     ...collectStrings(PROJECTS, "PROJECTS"),
   ];
 
-  it("contains zero em dashes or double-hyphen dashes in all EN and ID copy", () => {
+  it("contains zero em dashes, double-hyphen dashes, or raw markdown backticks in all EN and ID copy", () => {
     const violations = allEntries.filter(
-      ({ text }) => text.includes("\u2014") || text.includes(" -- ")
+      ({ text }) =>
+        text.includes("\u2014") || text.includes(" -- ") || text.includes("`")
     );
     expect(violations).toEqual([]);
   });

@@ -63,7 +63,7 @@ export function ProjectsArchive() {
             {UI_COPY.archive.eyebrow[locale]}
           </p>
           <div className="mt-2 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <h1 className="font-display text-[clamp(3rem,8vw,5.5rem)] uppercase leading-[0.9] text-[#f4f2ee]">
+            <h1 className="font-display text-[clamp(3rem,8vw,5.5rem)] uppercase leading-[0.92] text-[#f4f2ee]">
               {UI_COPY.archive.heading[locale]}
             </h1>
             <p className="max-w-xl text-sm leading-relaxed text-[#b0aca6]">
@@ -89,8 +89,8 @@ export function ProjectsArchive() {
                   onClick={() => setActiveCategory(category)}
                   className={`inline-flex min-h-[44px] items-center gap-2 border px-4 py-2 text-xs font-bold uppercase tracking-[0.1em] transition-colors ${
                     selected
-                      ? "border-[#b91c1c] bg-[#b91c1c] text-white"
-                      : "border-[#525252] bg-[#121212] text-[#f4f2ee] hover:border-[#ef4444] hover:bg-[#1a1a1a]"
+                      ? "border-[#b91c1c] bg-[#b91c1c] text-white active:bg-[#991b1b]"
+                      : "border-[#6b6863] bg-[#121212] text-[#f4f2ee] hover:border-[#ef4444] hover:bg-[#1a1a1a] active:bg-[#262626]"
                   }`}
                 >
                   <span>{getCategoryLabel(category, locale)}</span>
@@ -117,18 +117,19 @@ export function ProjectsArchive() {
               <SearchIcon className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#b0aca6]" />
               <input
                 id="project-search"
-                type="search"
+                type="text"
+                inputMode="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={UI_COPY.archive.searchPlaceholder[locale]}
-                className="min-h-[44px] w-full border border-[#525252] bg-[#121212] py-2 pl-10 pr-11 text-sm text-[#f4f2ee] placeholder:text-[#8c8882] focus:border-[#ef4444]"
+                className="min-h-[44px] w-full border border-[#6b6863] bg-[#121212] py-2 pl-10 pr-12 text-sm text-[#f4f2ee] placeholder:text-[#8c8882] focus:border-[#ef4444]"
               />
               {query.length > 0 && (
                 <button
                   type="button"
                   aria-label={UI_COPY.archive.clearSearch[locale]}
                   onClick={() => setQuery("")}
-                  className="absolute right-1 inline-flex h-10 w-10 items-center justify-center text-[#b0aca6] transition-colors hover:text-[#f4f2ee]"
+                  className="absolute right-0 inline-flex h-11 w-11 items-center justify-center text-[#b0aca6] transition-colors hover:text-[#f4f2ee] active:bg-[#1a1a1a]"
                 >
                   <CloseIcon className="h-4 w-4" />
                 </button>
@@ -151,7 +152,7 @@ export function ProjectsArchive() {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex min-h-[44px] items-center text-xs font-bold uppercase tracking-[0.1em] text-[#ef4444] transition-colors hover:text-[#f4f2ee]"
+              className="inline-flex min-h-[44px] items-center px-2 text-xs font-bold uppercase tracking-[0.1em] text-[#ef4444] transition-colors hover:text-[#f4f2ee] active:opacity-80"
             >
               {UI_COPY.archive.resetFilters[locale]}
             </button>
@@ -171,7 +172,7 @@ export function ProjectsArchive() {
             <button
               type="button"
               onClick={handleReset}
-              className="mt-6 inline-flex min-h-[44px] items-center justify-center bg-[#b91c1c] px-6 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#dc2626]"
+              className="mt-6 inline-flex min-h-[44px] items-center justify-center bg-[#b91c1c] px-6 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#dc2626] active:bg-[#991b1b]"
             >
               {UI_COPY.archive.resetFilters[locale]}
             </button>
@@ -198,8 +199,10 @@ export function ProjectsArchive() {
                   <Image
                     src={project.image}
                     alt={project.imageAlt[locale]}
-                    width={1280}
-                    height={800}
+                    width={1440}
+                    height={900}
+                    priority={idx === 0}
+                    fetchPriority={idx === 0 ? "high" : undefined}
                     sizes={
                       idx === 0 && activeCategory === "all" && !query.trim()
                         ? "(max-width: 1023px) 100vw, 760px"
@@ -227,7 +230,7 @@ export function ProjectsArchive() {
                         </span>
                       </div>
 
-                      <span className="border border-[#525252] bg-[#0a0a0a] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-[#f4f2ee]">
+                      <span className="border border-[#6b6863] bg-[#0a0a0a] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-[#f4f2ee]">
                         {project.liveUrl
                           ? UI_COPY.archive.liveBadge[locale]
                           : UI_COPY.archive.repoOnlyBadge[locale]}
@@ -237,13 +240,13 @@ export function ProjectsArchive() {
                     <h2 className="mt-3 text-xl font-bold uppercase tracking-[0.02em] text-[#f4f2ee] sm:text-2xl">
                       <Link
                         href={`/projects/${project.slug}`}
-                        className="transition-colors hover:text-[#ef4444]"
+                        className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#ef4444] active:opacity-80"
                       >
                         {project.title}
                       </Link>
                     </h2>
 
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#b0aca6]">
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#b0aca6]">
                       {project.tagline[locale]}
                     </p>
 
@@ -251,7 +254,7 @@ export function ProjectsArchive() {
                       {project.stack.slice(0, 5).map((tech) => (
                         <li
                           key={tech}
-                          className="rounded-[2px] border border-[#323232] bg-[#0a0a0a] px-2.5 py-1 text-[11px] font-medium text-[#f4f2ee]"
+                          className="rounded-[2px] border border-[#3a3a3a] bg-[#0a0a0a] px-2.5 py-1 text-[11px] font-medium text-[#f4f2ee]"
                         >
                           {tech}
                         </li>
@@ -262,7 +265,7 @@ export function ProjectsArchive() {
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#262626] pt-4">
                     <Link
                       href={`/projects/${project.slug}`}
-                      className="inline-flex min-h-[44px] items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[#f4f2ee] transition-colors hover:text-[#ef4444]"
+                      className="inline-flex min-h-[44px] items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[#f4f2ee] transition-colors hover:text-[#ef4444] active:opacity-80"
                     >
                       <span>{UI_COPY.selectedProjects.readCaseStudy[locale]}</span>
                       <ArrowRightIcon className="h-3.5 w-3.5 text-[#ef4444]" />
@@ -274,7 +277,7 @@ export function ProjectsArchive() {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[44px] items-center text-xs font-bold uppercase tracking-[0.1em] text-[#ef4444] transition-colors hover:text-[#f4f2ee]"
+                          className="inline-flex min-h-[44px] items-center px-1 text-xs font-bold uppercase tracking-[0.1em] text-[#ef4444] transition-colors hover:text-[#f4f2ee] active:opacity-80"
                         >
                           {UI_COPY.caseStudy.openLive[locale]}
                         </a>
@@ -283,8 +286,8 @@ export function ProjectsArchive() {
                         href={project.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`${project.title} GitHub repository`}
-                        className="inline-flex h-11 w-11 items-center justify-center border border-[#525252] bg-[#0a0a0a] text-[#f4f2ee] transition-colors hover:border-[#ef4444] hover:text-[#ef4444]"
+                        aria-label={`${project.title} ${UI_COPY.archive.repoAriaSuffix[locale]}`}
+                        className="inline-flex h-11 w-11 items-center justify-center border border-[#6b6863] bg-[#0a0a0a] text-[#f4f2ee] transition-colors hover:border-[#ef4444] hover:text-[#ef4444] active:bg-[#1a1a1a]"
                       >
                         <GithubIcon className="h-4 w-4" />
                       </a>

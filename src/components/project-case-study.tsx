@@ -27,15 +27,18 @@ export function ProjectCaseStudy({
   return (
     <article className="bg-[#0a0a0a]">
       <div className="mx-auto max-w-[1380px] px-4 py-10 sm:px-6 md:py-14 lg:px-10">
-        <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-3 text-xs">
+        <nav
+          aria-label={UI_COPY.caseStudy.breadcrumbAria[locale]}
+          className="mb-8 flex items-center gap-3 text-xs"
+        >
           <Link
             href="/projects"
-            className="inline-flex min-h-[44px] items-center gap-2 font-bold uppercase tracking-[0.12em] text-[#f4f2ee] transition-colors hover:text-[#ef4444]"
+            className="inline-flex min-h-[44px] items-center gap-2 font-bold uppercase tracking-[0.12em] text-[#f4f2ee] transition-colors hover:text-[#ef4444] active:opacity-80"
           >
             <ArrowLeftIcon className="h-3.5 w-3.5 text-[#ef4444]" />
             <span>{UI_COPY.caseStudy.backToArchive[locale]}</span>
           </Link>
-          <span aria-hidden="true" className="text-[#525252]">
+          <span aria-hidden="true" className="text-[#6b6863]">
             /
           </span>
           <span className="font-bold tracking-[0.1em] text-[#b0aca6]">
@@ -53,7 +56,7 @@ export function ProjectCaseStudy({
             </p>
           </div>
 
-          <h1 className="font-display mt-3 text-[clamp(2.8rem,7vw,5.4rem)] uppercase leading-[0.92] text-[#f4f2ee]">
+          <h1 className="font-display mt-3 text-[clamp(2.8rem,7vw,5.4rem)] uppercase leading-[0.94] text-[#f4f2ee]">
             {project.title}
           </h1>
 
@@ -107,8 +110,8 @@ export function ProjectCaseStudy({
               rel="noopener noreferrer"
               className={`inline-flex min-h-[44px] items-center gap-2 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] transition-colors ${
                 project.liveUrl
-                  ? "border border-[#525252] bg-[#121212] text-[#f4f2ee] hover:border-[#ef4444] hover:bg-[#1a1a1a]"
-                  : "bg-[#b91c1c] text-white hover:bg-[#dc2626]"
+                  ? "border border-[#6b6863] bg-[#121212] text-[#f4f2ee] hover:border-[#ef4444] hover:bg-[#1a1a1a] active:bg-[#262626]"
+                  : "bg-[#b91c1c] text-white hover:bg-[#dc2626] active:bg-[#991b1b]"
               }`}
             >
               <GithubIcon className="h-4 w-4" />
@@ -120,7 +123,7 @@ export function ProjectCaseStudy({
                 href={project.secondaryLiveUrl.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 border border-[#525252] bg-[#121212] px-4 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-[#f4f2ee] transition-colors hover:border-[#ef4444] hover:bg-[#1a1a1a]"
+                className="inline-flex min-h-[44px] items-center gap-2 border border-[#6b6863] bg-[#121212] px-4 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-[#f4f2ee] transition-colors hover:border-[#ef4444] hover:bg-[#1a1a1a] active:bg-[#262626]"
               >
                 <span>{project.secondaryLiveUrl.label[locale]}</span>
                 <ArrowRightIcon className="h-3.5 w-3.5 text-[#ef4444]" />
@@ -132,7 +135,7 @@ export function ProjectCaseStudy({
                 href={project.secondaryRepoUrl.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 border border-[#525252] bg-[#121212] px-4 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-[#f4f2ee] transition-colors hover:border-[#ef4444] hover:bg-[#1a1a1a]"
+                className="inline-flex min-h-[44px] items-center gap-2 border border-[#6b6863] bg-[#121212] px-4 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-[#f4f2ee] transition-colors hover:border-[#ef4444] hover:bg-[#1a1a1a] active:bg-[#262626]"
               >
                 <GithubIcon className="h-4 w-4" />
                 <span>{project.secondaryRepoUrl.label[locale]}</span>
@@ -145,8 +148,8 @@ export function ProjectCaseStudy({
           <Image
             src={project.image}
             alt={project.imageAlt[locale]}
-            width={1280}
-            height={800}
+            width={1440}
+            height={900}
             priority
             fetchPriority="high"
             sizes="(max-width: 1380px) 100vw, 1300px"
@@ -244,12 +247,12 @@ export function ProjectCaseStudy({
         </div>
 
         <nav
-          aria-label="Project Pagination"
+          aria-label={UI_COPY.caseStudy.paginationAria[locale]}
           className="mt-14 grid grid-cols-1 gap-4 border-t border-[#262626] pt-8 sm:grid-cols-2"
         >
           <Link
             href={`/projects/${prev.slug}`}
-            className="group flex flex-col justify-between border border-[#262626] bg-[#121212] p-5 transition-colors hover:border-[#ef4444]"
+            className="group flex flex-col justify-between border border-[#262626] bg-[#121212] p-5 transition-colors hover:border-[#ef4444] active:bg-[#1a1a1a]"
           >
             <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[#b0aca6]">
               <ArrowLeftIcon className="h-3.5 w-3.5 text-[#ef4444] transition-transform group-hover:-translate-x-1" />
@@ -267,7 +270,7 @@ export function ProjectCaseStudy({
 
           <Link
             href={`/projects/${next.slug}`}
-            className="group flex flex-col justify-between border border-[#262626] bg-[#121212] p-5 text-left transition-colors hover:border-[#ef4444] sm:text-right"
+            className="group flex flex-col justify-between border border-[#262626] bg-[#121212] p-5 text-left transition-colors hover:border-[#ef4444] active:bg-[#1a1a1a] sm:text-right"
           >
             <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[#b0aca6] sm:justify-end">
               <span>{UI_COPY.caseStudy.nextProject[locale]}</span>

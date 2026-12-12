@@ -15,7 +15,7 @@ export function HeroSection() {
       aria-labelledby="hero-name"
       className="relative overflow-x-clip border-b border-[#262626] bg-[#0a0a0a]"
     >
-      {/* Subtle studio crimson falloff behind portrait to ground studio rim lighting (R-13 dose cap: 1 element). */}
+      {/* Single subtle crimson rim falloff behind portrait (R-13 dose cap). */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 top-[16%] h-[420px] w-[420px] -translate-x-1/2 rounded-full opacity-25 blur-3xl sm:h-[520px] sm:w-[520px]"
@@ -26,9 +26,7 @@ export function HeroSection() {
       />
 
       <div className="relative mx-auto max-w-[1380px] px-4 pt-4 sm:px-6 md:pt-6 lg:px-10 lg:pt-6">
-        {/* Desktop layered poster stage */}
-        <div className="relative flex flex-col lg:min-h-[760px] lg:justify-end">
-          {/* Layer 0: Giant condensed PORTFOLIO display backdrop */}
+        <div className="relative flex flex-col lg:min-h-[710px] lg:justify-end">
           <div
             aria-hidden="true"
             className="pointer-events-none relative z-0 flex w-full justify-center overflow-hidden pt-1 select-none lg:absolute lg:inset-x-0 lg:top-0 lg:pt-0"
@@ -38,8 +36,7 @@ export function HeroSection() {
             </span>
           </div>
 
-          {/* Layer 1: Centered studio portrait overlapping the backdrop wordmark */}
-          <div className="relative z-10 mx-auto -mt-[clamp(2.4rem,10vw,6.2rem)] w-[min(86vw,380px)] sm:w-[min(70vw,440px)] lg:pointer-events-none lg:absolute lg:bottom-0 lg:left-1/2 lg:mt-0 lg:w-[min(44vw,540px)] lg:-translate-x-1/2">
+          <div className="relative z-10 mx-auto -mt-[clamp(2.4rem,10vw,6.2rem)] w-[min(86vw,380px)] sm:w-[min(70vw,440px)] lg:pointer-events-none lg:absolute lg:bottom-0 lg:left-1/2 lg:mt-0 lg:w-[min(46vw,570px)] lg:-translate-x-1/2">
             <Image
               src="/images/hero-portrait.png"
               alt={UI_COPY.hero.portraitAlt[locale]}
@@ -47,7 +44,7 @@ export function HeroSection() {
               height={1152}
               priority
               fetchPriority="high"
-              sizes="(max-width: 639px) 86vw, (max-width: 1023px) 440px, 540px"
+              sizes="(max-width: 639px) 86vw, (max-width: 1023px) 440px, 570px"
               className="h-auto w-full object-contain object-bottom"
             />
             <div
@@ -56,10 +53,9 @@ export function HeroSection() {
             />
           </div>
 
-          {/* Layer 2: Flanking editorial identity and verified metrics */}
-          <div className="relative z-20 grid grid-cols-1 gap-8 pb-10 pt-2 md:grid-cols-12 md:items-end md:gap-6 md:pb-12 lg:pb-12 lg:pt-[220px]">
-            {/* Left identity column with dark protective backdrop scrim for WCAG contrast */}
+          <div className="relative z-20 grid grid-cols-1 gap-8 pb-10 pt-2 md:grid-cols-12 md:items-end md:gap-6 md:pb-12 lg:pb-12 lg:pt-[200px]">
             <div className="relative md:col-span-7 lg:col-span-4">
+              {/* Scrim guarantees WCAG AA text contrast where copy nears the portrait edge. */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -inset-4 -z-10 hidden bg-gradient-to-r from-[#0a0a0a]/95 via-[#0a0a0a]/80 to-transparent lg:block"
@@ -69,7 +65,7 @@ export function HeroSection() {
               </p>
               <h1
                 id="hero-name"
-                className="font-display mt-1 text-[clamp(3.3rem,7.2vw,5.4rem)] uppercase leading-[0.88] text-[#f4f2ee]"
+                className="font-display mt-1 text-[clamp(3.2rem,7vw,5.3rem)] uppercase leading-[0.95] text-[#f4f2ee]"
               >
                 {PROFILE.firstLineName}
                 <br />
@@ -92,7 +88,7 @@ export function HeroSection() {
                 </Link>
                 <a
                   href="#contact"
-                  className="inline-flex min-h-[44px] items-center border border-[#525252] bg-[#0a0a0a]/90 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-[#f4f2ee] transition-colors hover:border-[#ef4444] hover:bg-[#1a1a1a]"
+                  className="inline-flex min-h-[44px] items-center border border-[#6b6863] bg-[#0a0a0a]/90 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-[#f4f2ee] transition-colors hover:border-[#ef4444] hover:bg-[#1a1a1a] active:bg-[#262626]"
                 >
                   {UI_COPY.hero.secondaryCta[locale]}
                 </a>
@@ -104,7 +100,6 @@ export function HeroSection() {
               </p>
             </div>
 
-            {/* Right craft statement and verified KPI stats */}
             <div className="relative flex flex-col justify-between gap-7 md:col-span-5 lg:col-span-3 lg:col-start-10">
               <div
                 aria-hidden="true"
@@ -116,16 +111,16 @@ export function HeroSection() {
                 </p>
               </div>
 
-              <dl className="grid grid-cols-3 gap-4 border-t border-[#262626] pt-5 md:grid-cols-1 md:gap-0 md:divide-y md:divide-[#262626] md:border-t-0 md:pt-0">
+              <dl className="grid grid-cols-3 gap-2 border-t border-[#262626] pt-5 sm:gap-4 md:grid-cols-1 md:gap-0 md:divide-y md:divide-[#262626] md:border-t-0 md:pt-0">
                 {PROFILE.stats.map((stat) => (
                   <div
                     key={stat.value + stat.label.en}
-                    className="flex flex-col gap-1 md:flex-row md:items-center md:gap-4 md:py-4 md:first:pt-0 md:last:pb-0"
+                    className="flex min-w-0 flex-col gap-1 md:flex-row md:items-center md:gap-4 md:py-4 md:first:pt-0 md:last:pb-0"
                   >
-                    <dt className="order-2 text-[11px] font-semibold uppercase leading-tight tracking-[0.1em] text-[#b0aca6] md:max-w-[120px]">
+                    <dt className="order-2 break-words text-[10px] font-semibold uppercase leading-tight tracking-[0.08em] text-[#b0aca6] sm:text-[11px] sm:tracking-[0.1em] md:max-w-[120px]">
                       {stat.label[locale]}
                     </dt>
-                    <dd className="font-display order-1 text-4xl leading-none text-[#ef4444] sm:text-5xl md:min-w-[74px]">
+                    <dd className="font-display order-1 text-3xl leading-none text-[#ef4444] sm:text-5xl md:min-w-[74px]">
                       {stat.value}
                     </dd>
                   </div>

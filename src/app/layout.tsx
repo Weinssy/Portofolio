@@ -49,12 +49,21 @@ export const metadata: Metadata = {
     description:
       "Selected web applications, UMKM information systems, native Android apps, and developer tools built by Rifa Zam Zami (Weinssy).",
     siteName: "Rifa Zam Zami Portfolio",
+    images: [
+      {
+        url: "/images/footer-laptop.png",
+        width: 1280,
+        height: 800,
+        alt: "Rifa Zam Zami dark editorial developer portfolio preview",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Rifa Zam Zami | Software Developer & Product Builder",
     description:
       "Selected web applications, UMKM information systems, native Android apps, and developer tools built by Rifa Zam Zami.",
+    images: ["/images/footer-laptop.png"],
   },
 };
 
@@ -72,7 +81,7 @@ export default function RootLayout({
         <LanguageProvider>
           <div className="flex min-h-screen flex-col">
             <SiteHeader />
-            <main id="main-content" className="flex-1">
+            <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
               {children}
             </main>
             <SiteFooter />

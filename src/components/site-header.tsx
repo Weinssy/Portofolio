@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CloseIcon, MenuIcon } from "@/components/icons";
 import { useLanguage } from "@/components/language-provider";
 import { UI_COPY } from "@/lib/i18n";
@@ -11,6 +11,7 @@ export function SiteHeader() {
   const pathname = usePathname();
   const { locale, setLocale } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -21,6 +22,7 @@ export function SiteHeader() {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMobileOpen(false);
+        menuButtonRef.current?.focus();
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -47,21 +49,21 @@ export function SiteHeader() {
         {UI_COPY.skipToContent[locale]}
       </a>
 
-      <div className="mx-auto flex max-w-[1380px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-10">
+      <div className="mx-auto flex max-w-[1380px] items-center justify-between gap-2 px-4 py-2.5 sm:gap-4 sm:px-6 lg:px-10">
         <Link
           href="/"
-          className="inline-flex min-h-[44px] flex-col justify-center leading-tight transition-opacity hover:opacity-90"
+          className="inline-flex min-h-[44px] shrink-0 flex-col justify-center leading-tight transition-opacity hover:opacity-90 active:opacity-75"
         >
-          <span className="text-[11px] font-bold tracking-[0.14em] text-[#ef4444]">
+          <span className="whitespace-nowrap text-[10px] font-bold tracking-[0.12em] text-[#ef4444] sm:text-[11px] sm:tracking-[0.14em]">
             {UI_COPY.hero.roleTop[locale]}
           </span>
-          <span className="text-[11px] font-semibold tracking-[0.14em] text-[#f4f2ee]">
+          <span className="whitespace-nowrap text-[10px] font-semibold tracking-[0.12em] text-[#f4f2ee] sm:text-[11px] sm:tracking-[0.14em]">
             {UI_COPY.hero.roleBottom[locale]}
           </span>
         </Link>
 
         <nav
-          aria-label="Primary"
+          aria-label={UI_COPY.nav.primaryAria[locale]}
           className="hidden items-center gap-1 md:flex"
         >
           {navItems.map((item) => (
@@ -69,7 +71,7 @@ export function SiteHeader() {
               key={item.href}
               href={item.href}
               aria-current={item.active ? "page" : undefined}
-              className={`inline-flex min-h-[44px] items-center px-3.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors ${
+              className={`inline-flex min-h-[44px] items-center px-3.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors active:opacity-75 ${
                 item.active
                   ? "text-[#ef4444]"
                   : "text-[#f4f2ee] hover:text-[#ef4444]"
@@ -80,7 +82,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <div className="hidden items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.11em] text-[#f4f2ee] lg:flex">
             <span>{UI_COPY.nav.availability[locale]}</span>
             <span
@@ -92,16 +94,16 @@ export function SiteHeader() {
           <div
             role="group"
             aria-label={UI_COPY.nav.languageLabel[locale]}
-            className="inline-flex items-center border border-[#525252] bg-[#121212] p-0.5"
+            className="inline-flex items-center gap-1 border border-[#6b6863] bg-[#121212] p-0.5"
           >
             <button
               type="button"
               aria-pressed={locale === "en"}
               onClick={() => setLocale("en")}
-              className={`min-h-[38px] min-w-[40px] px-2.5 text-xs font-bold tracking-[0.08em] transition-colors ${
+              className={`min-h-[44px] min-w-[44px] px-2.5 text-xs font-bold tracking-[0.08em] transition-colors ${
                 locale === "en"
-                  ? "bg-[#b91c1c] text-white"
-                  : "text-[#b0aca6] hover:text-[#f4f2ee]"
+                  ? "bg-[#b91c1c] text-white active:bg-[#991b1b]"
+                  : "text-[#b0aca6] hover:text-[#f4f2ee] active:bg-[#1a1a1a]"
               }`}
             >
               EN
@@ -110,10 +112,10 @@ export function SiteHeader() {
               type="button"
               aria-pressed={locale === "id"}
               onClick={() => setLocale("id")}
-              className={`min-h-[38px] min-w-[40px] px-2.5 text-xs font-bold tracking-[0.08em] transition-colors ${
+              className={`min-h-[44px] min-w-[44px] px-2.5 text-xs font-bold tracking-[0.08em] transition-colors ${
                 locale === "id"
-                  ? "bg-[#b91c1c] text-white"
-                  : "text-[#b0aca6] hover:text-[#f4f2ee]"
+                  ? "bg-[#b91c1c] text-white active:bg-[#991b1b]"
+                  : "text-[#b0aca6] hover:text-[#f4f2ee] active:bg-[#1a1a1a]"
               }`}
             >
               ID
@@ -121,19 +123,19 @@ export function SiteHeader() {
           </div>
 
           <button
+            ref={menuButtonRef}
             type="button"
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
-            aria-label={
-              mobileOpen
-                ? UI_COPY.nav.closeMenu[locale]
-                : UI_COPY.nav.menu[locale]
-            }
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex min-h-[44px] items-center gap-2 border border-[#525252] bg-[#121212] px-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#f4f2ee] transition-colors hover:border-[#ef4444] md:hidden"
+            className="inline-flex min-h-[44px] items-center gap-1.5 border border-[#6b6863] bg-[#121212] px-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#f4f2ee] transition-colors hover:border-[#ef4444] active:bg-[#1a1a1a] md:hidden"
           >
             {mobileOpen ? <CloseIcon /> : <MenuIcon />}
-            <span>{UI_COPY.nav.menu[locale]}</span>
+            <span>
+              {mobileOpen
+                ? UI_COPY.nav.closeMenu[locale]
+                : UI_COPY.nav.menu[locale]}
+            </span>
           </button>
         </div>
       </div>
@@ -141,7 +143,7 @@ export function SiteHeader() {
       {mobileOpen && (
         <nav
           id="mobile-nav-drawer"
-          aria-label="Mobile Navigation"
+          aria-label={UI_COPY.nav.mobileAria[locale]}
           className="border-t border-[#262626] bg-[#121212] px-4 py-4 md:hidden"
         >
           <div className="mb-3 flex items-center gap-2 border-b border-[#262626] pb-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#f4f2ee]">
@@ -158,7 +160,7 @@ export function SiteHeader() {
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
                   aria-current={item.active ? "page" : undefined}
-                  className={`flex min-h-[46px] items-center justify-between border-b border-[#262626] px-2 text-sm font-semibold uppercase tracking-[0.1em] transition-colors ${
+                  className={`flex min-h-[46px] items-center justify-between border-b border-[#262626] px-2 text-sm font-semibold uppercase tracking-[0.1em] transition-colors active:bg-[#1a1a1a] ${
                     item.active
                       ? "text-[#ef4444]"
                       : "text-[#f4f2ee] hover:text-[#ef4444]"

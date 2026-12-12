@@ -22,13 +22,13 @@ export default function NotFound() {
       <div className="mt-8 flex flex-wrap gap-3">
         <Link
           href="/"
-          className="inline-flex min-h-[44px] items-center bg-[#b91c1c] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#dc2626]"
+          className="inline-flex min-h-[44px] items-center bg-[#b91c1c] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#dc2626] active:bg-[#991b1b]"
         >
           {UI_COPY.states.returnHome[locale]}
         </Link>
         <Link
           href="/projects"
-          className="inline-flex min-h-[44px] items-center gap-2 border border-[#525252] bg-[#121212] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-[#f4f2ee] transition-colors hover:border-[#ef4444]"
+          className="inline-flex min-h-[44px] items-center gap-2 border border-[#6b6863] bg-[#121212] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-[#f4f2ee] transition-colors hover:border-[#ef4444] active:bg-[#1a1a1a]"
         >
           <span>{UI_COPY.hero.primaryCta[locale]}</span>
           <ArrowRightIcon className="h-3.5 w-3.5 text-[#ef4444]" />

@@ -536,8 +536,8 @@ export const PROJECTS: readonly ProjectItem[] = [
       id: "Membuat video vertikal 9:16 secara konsisten bersama AI agent sering gagal di sinkronisasi tempo suara, pembagian adegan, serta perbedaan perangkat antara kreator bermodal HP dan pengguna PC lokal.",
     },
     approach: {
-      en: "I packaged the workflow into two explicit tracks inside one TypeScript repository: Track A (`mobile-canvas-render`) lets phone-only creators render 1080x1920 30fps MP4 clips inside web AI sandboxes from a single SKILL.md plus audio file; Track B bundles agent skills (`wein-story-script`, `wein-story-render`, `repo-showcase-video`) with a Remotion 60fps starter template, `ffmpeg silencedetect` beat synchronization, and `-14 LUFS` audio normalization.",
-      id: "Saya mengemas seluruh alur kerja ke dalam dua jalur terstruktur di satu repositori TypeScript: Jalur A (`mobile-canvas-render`) memungkinkan kreator bermodal HP merender MP4 1080x1920 30fps langsung di sandbox AI Web dari satu berkas SKILL.md dan rekaman suara; Jalur B memadukan paket skill agent (`wein-story-script`, `wein-story-render`, `repo-showcase-video`) bersama starter Remotion 60fps, sinkronisasi jeda `ffmpeg silencedetect`, dan normalisasi audio `-14 LUFS`.",
+      en: "I packaged the workflow into two explicit tracks inside one TypeScript repository: Track A (mobile-canvas-render) lets phone-only creators render 1080x1920 30fps MP4 clips inside web AI sandboxes from a single SKILL.md plus audio file; Track B bundles agent skills (wein-story-script, wein-story-render, repo-showcase-video) with a Remotion 60fps starter template, ffmpeg silencedetect beat synchronization, and -14 LUFS audio normalization.",
+      id: "Saya mengemas seluruh alur kerja ke dalam dua jalur terstruktur di satu repositori TypeScript: Jalur A (mobile-canvas-render) memungkinkan kreator bermodal HP merender MP4 1080x1920 30fps langsung di sandbox AI Web dari satu berkas SKILL.md dan rekaman suara; Jalur B memadukan paket skill agent (wein-story-script, wein-story-render, repo-showcase-video) bersama starter Remotion 60fps, sinkronisasi jeda ffmpeg silencedetect, dan normalisasi audio -14 LUFS.",
     },
     capabilities: {
       en: [
@@ -686,8 +686,8 @@ export const PROJECTS: readonly ProjectItem[] = [
       id: "Mahasiswa yang sekadar butuh timer belajar sering dihadapkan pada dashboard rumit yang mewajibkan daftar akun sebelum memulai satu sesi 25 menit atau melihat daftar tugas terdekat.",
     },
     approach: {
-      en: "I built Fokus Kuliah with zero build dependencies so it loads instantly and runs offline as a PWA. Timer calculations rely on wall-clock timestamps to stay accurate across background tabs and midnight boundaries, keyboard shortcuts (`Space` and `R`) speed up study control, and exported JSON backups plug directly into my DueSoon Android app.",
-      id: "Saya membangun Fokus Kuliah tanpa dependensi build agar terbuka instan dan berjalan offline sebagai PWA. Perhitungan timer memakai timestamp agar akurat saat tab berada di latar atau melewati pergantian hari, pintasan keyboard (`Space` dan `R`) mempercepat kontrol, dan ekspor JSON-nya dapat langsung diimpor ke aplikasi Android DueSoon.",
+      en: "I built Fokus Kuliah with zero build dependencies so it loads instantly and runs offline as a PWA. Timer calculations rely on wall-clock timestamps to stay accurate across background tabs and midnight boundaries, keyboard shortcuts (Space and R) speed up study control, and exported JSON backups plug directly into my DueSoon Android app.",
+      id: "Saya membangun Fokus Kuliah tanpa dependensi build agar terbuka instan dan berjalan offline sebagai PWA. Perhitungan timer memakai timestamp agar akurat saat tab berada di latar atau melewati pergantian hari, pintasan keyboard (Space dan R) mempercepat kontrol, dan ekspor JSON-nya dapat langsung diimpor ke aplikasi Android DueSoon.",
     },
     capabilities: {
       en: [
@@ -761,8 +761,8 @@ export const PROJECTS: readonly ProjectItem[] = [
       id: "Patungan nongkrong, tugas kelompok, atau liburan sering rumit ketika beberapa orang membayar nota berbeda, porsi tidak rata, serta ada pajak/diskon yang harus dibulatkan adil tanpa menghasilkan terlalu banyak transfer bolak-balik.",
     },
     approach: {
-      en: "I built Split Bill Kelompok as an offline-capable static web tool tuned specifically for Indonesian Rupiah formatting. It handles unequal decimal portions, tax percentages, Rupiah discounts, native `<dialog>` deletion confirmations, greedy settlement matching to minimize transfer count, zero-backend receipt sharing via compressed URL hashes, and direct JSON handoff to Fast Track Android.",
-      id: "Saya membangun Split Bill Kelompok sebagai aplikasi web statis siap offline yang disesuaikan dengan format Rupiah. Aplikasi menangani porsi desimal tidak rata, persen pajak/service, diskon nominal, konfirmasi hapus `<dialog>` native, algoritma greedy pencocokan penyeimbang terbesar agar jumlah transfer minimal, berbagi nota via hash URL tanpa backend, serta impor JSON ke Fast Track Android.",
+      en: "I built Split Bill Kelompok as an offline-capable static web tool tuned specifically for Indonesian Rupiah formatting. It handles unequal decimal portions, tax percentages, Rupiah discounts, native HTML dialog deletion confirmations, greedy settlement matching to minimize transfer count, zero-backend receipt sharing via compressed URL hashes, and direct JSON handoff to Fast Track Android.",
+      id: "Saya membangun Split Bill Kelompok sebagai aplikasi web statis siap offline yang disesuaikan dengan format Rupiah. Aplikasi menangani porsi desimal tidak rata, persen pajak/service, diskon nominal, konfirmasi hapus dialog native HTML, algoritma greedy pencocokan penyeimbang terbesar agar jumlah transfer minimal, berbagi nota via hash URL tanpa backend, serta impor JSON ke Fast Track Android.",
     },
     capabilities: {
       en: [

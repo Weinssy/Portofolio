@@ -20,7 +20,9 @@ export const UI_COPY = {
     process: { en: "Process", id: "Proses" },
     contact: { en: "Contact", id: "Kontak" },
     menu: { en: "Menu", id: "Menu" },
-    closeMenu: { en: "Close menu", id: "Tutup menu" },
+    closeMenu: { en: "Close", id: "Tutup" },
+    primaryAria: { en: "Primary navigation", id: "Navigasi utama" },
+    mobileAria: { en: "Mobile navigation", id: "Navigasi mobile" },
     availability: {
       en: "Open for Internship & Freelance",
       id: "Terbuka untuk Magang & Freelance",
@@ -126,6 +128,10 @@ export const UI_COPY = {
         en: "Message copied to clipboard.",
         id: "Pesan berhasil disalin ke papan klip.",
       },
+      copyBriefFailed: {
+        en: "Clipboard access was blocked. Use Open Email Draft instead.",
+        id: "Akses papan klip diblokir. Gunakan tombol Buka Draf Email.",
+      },
       errors: {
         nameRequired: {
           en: "Enter your name before continuing.",
@@ -175,6 +181,7 @@ export const UI_COPY = {
     projectsUnit: { en: "projects", id: "proyek" },
     liveBadge: { en: "Live", id: "Live" },
     repoOnlyBadge: { en: "Source Repo", id: "Kode Sumber" },
+    repoAriaSuffix: { en: "GitHub repository", id: "repositori GitHub" },
     emptyTitle: {
       en: "No matching projects found",
       id: "Tidak ada proyek yang cocok",
@@ -191,6 +198,8 @@ export const UI_COPY = {
   },
   caseStudy: {
     backToArchive: { en: "All Projects", id: "Semua Proyek" },
+    breadcrumbAria: { en: "Breadcrumb", id: "Jejak halaman" },
+    paginationAria: { en: "Project pagination", id: "Navigasi antarproyek" },
     yearLabel: { en: "Year", id: "Tahun" },
     categoryLabel: { en: "Domain", id: "Bidang" },
     roleLabel: { en: "Role", id: "Peran" },
@@ -209,6 +218,7 @@ export const UI_COPY = {
       en: "Loading portfolio content...",
       id: "Memuat konten portofolio...",
     },
+    errorEyebrow: { en: "ERROR", id: "GALAT" },
     errorHeading: {
       en: "SOMETHING WENT WRONG",
       id: "TERJADI KENDALA",

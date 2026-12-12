@@ -27,7 +27,7 @@ export function SelectedProjects() {
 
           <Link
             href="/projects"
-            className="group inline-flex min-h-[44px] items-center gap-2.5 text-xs font-bold uppercase tracking-[0.14em] text-[#f4f2ee] transition-colors hover:text-[#ef4444]"
+            className="group inline-flex min-h-[44px] items-center gap-2.5 text-xs font-bold uppercase tracking-[0.14em] text-[#f4f2ee] transition-colors hover:text-[#ef4444] active:opacity-80"
           >
             <span>{UI_COPY.selectedProjects.viewAll[locale]}</span>
             <ArrowRightIcon className="h-4 w-4 text-[#ef4444] transition-transform duration-200 group-hover:translate-x-1" />
@@ -44,14 +44,14 @@ export function SelectedProjects() {
               <article className="group flex h-full flex-col">
                 <Link
                   href={`/projects/${project.slug}`}
-                  className="flex h-full flex-col border border-[#262626] bg-[#121212] transition-colors hover:border-[#ef4444]"
+                  className="flex h-full flex-col border border-[#262626] bg-[#121212] transition-colors hover:border-[#ef4444] active:bg-[#1a1a1a]"
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#262626] bg-[#0a0a0a]">
                     <Image
                       src={project.image}
                       alt={project.imageAlt[locale]}
-                      width={1280}
-                      height={800}
+                      width={1440}
+                      height={900}
                       sizes={
                         idx === 0
                           ? "(max-width: 767px) 100vw, (max-width: 1023px) 100vw, 430px"
@@ -78,7 +78,7 @@ export function SelectedProjects() {
 
                     <span
                       aria-hidden="true"
-                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-[#262626] text-[#f4f2ee] transition-all group-hover:border-[#ef4444] group-hover:text-[#ef4444]"
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-[#6b6863] text-[#f4f2ee] transition-all group-hover:border-[#ef4444] group-hover:text-[#ef4444]"
                     >
                       <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                     </span>

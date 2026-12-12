@@ -14,7 +14,7 @@ export default function Loading() {
     >
       <div
         aria-hidden="true"
-        className="h-9 w-9 border-2 border-[#262626] border-t-[#ef4444]"
+        className="h-9 w-9 rounded-full border-2 border-[#262626] border-t-[#ef4444] motion-safe:animate-spin"
       />
       <p className="mt-4 text-xs font-bold uppercase tracking-[0.14em] text-[#f4f2ee]">
         {UI_COPY.states.loadingLabel[locale]}

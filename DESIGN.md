@@ -26,7 +26,7 @@ Limited to neutral obsidian surfaces plus 1 crimson accent family (R-29):
 | `--bg-surface` | `#121212` | Card frames, secondary panels, interactive surfaces | Subtle elevation over canvas |
 | `--bg-elevated` | `#1A1A1A` | Hover states, modal/menu surface, active chips | Clear surface lift |
 | `--border-hairline` | `#262626` | 1px structural architectural grid dividers | Non-text divider |
-| `--border-control` | `#525252` | Interactive control borders (buttons, inputs, chips) | > 3.0:1 against `#0A0A0A` (WCAG 1.4.11) |
+| `--border-control` | `#6B6863` | Interactive control borders (buttons, inputs, chips) | 3.57:1 on `#0A0A0A`, 3.38:1 on `#121212` (WCAG 1.4.11 PASS) |
 | `--text-primary` | `#F4F2EE` | Primary headings and body copy (warm crisp off-white) | 17.71:1 on `#0A0A0A` (PASS) |
 | `--text-secondary` | `#B0ACA6` | Supporting paragraphs, metadata, subtitles | 8.77:1 on `#0A0A0A` (PASS) |
 | `--accent-crimson` | `#EF4444` | Small/normal-size red text labels, active indices, focus accents | 5.26:1 on `#0A0A0A` (PASS normal & large) |
